@@ -1,0 +1,24 @@
+Bangun aplikasi PWA offline-first bernama **ZanWir** dengan identitas desain khas **ZanDev** (minimalis, presisi, dark-first dengan opsi Sepia & Light, tipografi Arab RTL tajam pakai Amiri/Noto Naskh Arabic, tanpa ornamentasi berlebihan).
+
+Acuan utama:
+1. Gunakan struktur 10 bab (BAB-01 s/d BAB-10) sesuai PRD ZanWir:
+   - BAB-01: Muqaddimah, sanad, adab
+   - BAB-02: Inti rujukan As-Sabilul Wadhih (Tartibul Fawatih, lamaran/nikah, tahlil, Doa Wahbah, talqin, haul)
+   - BAB-03: Doa & sambutan acara tertentu (rumah baru, safar, syukuran, aqiqah, tolak bala)
+   - BAB-04: Maulid singkat / srokolan & mahalul qiyam
+   - BAB-05: Wirid & hizb muktabar (dengan catatan ijazah)
+   - BAB-06: Khutbah Jumat, Idul Fitri, Idul Adha & bilal (pembeda tradisi NU)
+   - BAB-07: Imam rawatib, tarawih & bilal tarawih + witir
+   - BAB-08: Wirid setelah shalat berjamaah (ringkas & lengkap)
+   - BAB-09: Qunut Shubuh (standar & variasi tambahan)
+   - BAB-10: Doa penyembuhan, perlindungan & hajat
+2. Stack: Next.js (App Router) atau Vite + React + TypeScript + Tailwind CSS + PWA Service Worker + Instant Search lokal (MiniSearch/Fuse.js).
+3. Fitur wajib:
+   - Global Search + chip filter tag (< 100ms offline).
+   - Reader View: toggle Arab/Latin/Terjemahan, ukuran font Arab, tema Dark/Sepia/Light, Wake Lock API, auto-scroll.
+   - Variant Switcher untuk BAB-05, BAB-06 (Jumat vs Ied), dan BAB-09.
+   - Antrean Acara (playlist lokal) + Bookmark + Print view A5 (@media print).
+4. Aturan akurasi konten (WAJIB):
+   - Jangan mengarang teks Arab, sanad, atau ijazah yang belum ada sumber terverifikasinya.
+   - Untuk item rujukan As-Sabilul Wadhih atau variasi yang belum ditempel teks aslinya, isi kerangka JSON dengan `verificationStatus: "draft_needs_review"` dan tampilkan badge peringatan yang jelas di UI.
+5. Eksekusi bertahap: setup & design system -> schema & seed BAB-01..BAB-10 -> search & reader -> antrean acara & print A5 -> verifikasi build offline.

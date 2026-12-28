@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/amiri/400.css";
+@import "@fontsource/amiri/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+:root,
+html[data-theme="dark"] {
+  --bg: #0f1311;
+  --bg-elevated: #141917;
+  --surface: #161c19;
+  --surface-2: #1d2521;
+  --surface-glass: rgba(15, 19, 17, 0.78);
+  --surface-glass-strong: rgba(22, 28, 25, 0.88);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #eef2ef;
+  --text-soft: #cfd8d3;
+  --muted: #93a39b;
+  --accent: #34d399;
+  --accent-ink: #071912;
+  --accent-soft: rgba(52, 211, 153, 0.13);
+  --accent-border: rgba(52, 211, 153, 0.28);
+  --gold: #d6b25e;
+  --gold-soft: rgba(214, 178, 94, 0.12);
+  --gold-border: rgba(214, 178, 94, 0.28);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --warn-border: rgba(251, 191, 36, 0.28);
+  --danger: #f87171;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  color-scheme: dark;
+}
+
+html[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --bg-elevated: #eee3c9;
+  --surface: #efe5cc;
+  --surface-2: #e5d8b8;
+  --surface-glass: rgba(244, 236, 216, 0.84);
+  --surface-glass-strong: rgba(239, 229, 204, 0.94);
+  --border: rgba(59, 47, 47, 0.12);
+  --border-strong: rgba(59, 47, 47, 0.2);
+  --text: #2e231e;
+  --text-soft: #43352f;
+  --muted: #6c5a4d;
+  --accent: #1b4d3e;
+  --accent-ink: #f8f5ec;
+  --accent-soft: rgba(27, 77, 62, 0.11);
+  --accent-border: rgba(27, 77, 62, 0.25);
+  --gold: #9a7420;
+  --gold-soft: rgba(154, 116, 32, 0.12);
+  --gold-border: rgba(154, 116, 32, 0.28);
+  --warn: #9a5b08;
+  --warn-soft: rgba(180, 108, 12, 0.11);
+  --warn-border: rgba(180, 108, 12, 0.28);
+  --danger: #b42318;
+  --shadow: 0 10px 28px rgba(59, 47, 47, 0.1);
+  color-scheme: light;
+}
+
+html[data-theme="light"] {
+  --bg: #faf9f6;
+  --bg-elevated: #f3f1ec;
+  --surface: #ffffff;
+  --surface-2: #f1f4f2;
+  --surface-glass: rgba(250, 249, 246, 0.84);
+  --surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --border: rgba(15, 31, 24, 0.09);
+  --border-strong: rgba(15, 31, 24, 0.16);
+  --text: #121a16;
+  --text-soft: #2c3832;
+  --muted: #5d6c64;
+  --accent: #1b4d3e;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(27, 77, 62, 0.09);
+  --accent-border: rgba(27, 77, 62, 0.22);
+  --gold: #9a7420;
+  --gold-soft: rgba(154, 116, 32, 0.1);
+  --gold-border: rgba(154, 116, 32, 0.24);
+  --warn: #a15c07;
+  --warn-soft: rgba(217, 119, 6, 0.09);
+  --warn-border: rgba(217, 119, 6, 0.26);
+  --danger: #b42318;
+  --shadow: 0 10px 26px rgba(15, 31, 24, 0.08);
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-arabic {
+  font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+  direction: rtl;
+  text-align: right;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* iOS-inspired translucent glass panels */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-color: var(--border);
+}
+
+.glass-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-color: var(--border-strong);
+}
+
+/* Safe area helpers */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+
+/* Hide scrollbars cleanly for horizontal chip rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle spring transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Tactile press feedback */
+.pressable {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
+}
+.pressable:active {
+  transform: scale(0.975);
+}
+
+/* Print Saku A5 Layout */
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 12mm 11mm 14mm;
+  }
+
+  html,
+  body,
+  html[data-theme="dark"],
+  html[data-theme="sepia"],
+  html[data-theme="light"] {
+    background: #ffffff !important;
+    color: #111815 !important;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f6f5;
+    --text: #111815;
+    --text-soft: #1f2933;
+    --muted: #4b5563;
+    --border: #d1d5db;
+    --accent: #0f5132;
+    --accent-soft: #e9f5ef;
+    --gold: #8a6518;
+    --warn: #92400e;
+    --warn-soft: #fef3c7;
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    margin-bottom: 10px !important;
+    padding: 12px !important;
+  }
+
+  .font-arabic {
+    color: #0b1912 !important;
+    line-height: 2.1 !important;
+  }
+
+  a {
+    color: #0f5132 !important;
+    text-decoration: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

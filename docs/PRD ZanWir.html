@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRD — ZanWir (ZanDev Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1311;
+      --surface: #161c19;
+      --surface-2: #1d2521;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2ef;
+      --muted: #9aa7a0;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --radius: 14px;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f5f7f6;
+        --border: #d5dcd8;
+        --text: #111815;
+        --muted: #4b5563;
+        --accent: #0f5132;
+        --accent-soft: #e9f5ef;
+      }
+      .no-print { display: none !important; }
+      body { padding: 0; }
+      section { break-inside: avoid; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 72px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .meta-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .meta-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .meta-card strong {
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button.btn {
+      background: var(--accent);
+      color: #071912;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 span.num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    p { margin: 0 0 12px; color: var(--text); }
+    ul { margin: 6px 0 12px; padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    code.inline {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--accent);
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0b0e0c;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d7e5dd;
+    }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+    }
+    .swatch-bar {
+      height: 36px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .sample-ar {
+      font-family: "Amiri", serif;
+      direction: rtl;
+      font-size: 24px;
+      line-height: 2.1;
+      text-align: right;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+    .callout {
+      border-left: 3px solid var(--warn);
+      background: var(--warn-soft);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">ZanDev Signature Spec</span>
+        <span class="badge">PRD v1.0 — MVP to V1</span>
+        <span class="badge warn">Target Executor: Lody</span>
+      </div>
+      <h1>ZanWir — Product Requirements Document</h1>
+      <p class="subtitle">Aplikasi panduan majelis, doa kemasyarakatan, maulid srokolan, wirid &amp; hizb muktabar, khutbah/bilal, imam rawatib, qunut shubuh, dan doa penyembuhan — offline-first.</p>
+
+      <div class="meta-grid">
+        <div class="meta-card"><small>Produk</small><strong>ZanWir</strong></div>
+        <div class="meta-card"><small>Brand Identity</small><strong>ZanDev (Minimal &amp; Presisi)</strong></div>
+        <div class="meta-card"><small>Akar Rujukan</small><strong>As-Sabilul Wadhih (Gresik)</strong></div>
+        <div class="meta-card"><small>Mode Utama</small><strong>PWA Offline-First</strong></div>
+      </div>
+
+      <div class="actions no-print">
+        <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+        <button class="btn secondary" onclick="copySchema()">Salin JSON Schema</button>
+      </div>
+    </header>
+
+    <section>
+      <h2><span class="num">01</span> Visi, Masalah &amp; Prinsip ZanDev</h2>
+      <p><strong>ZanWir</strong> menyatukan susunan doa majelis kampung berbasis tradisi kitab <em>As-Sabilul Wadhih</em> (disusun Al-Habib Syech bin Abu Bakar bin Muhammad Assegaf, Gresik) dengan kebutuhan ibadah harian/tahunan dalam antarmuka khas <strong>ZanDev</strong>: tajam, minim dekorasi, cepat di-<em>search</em>, dan aman dibaca di masjid/ruang redup.</p>
+      <ul>
+        <li><strong>Zero Filler UI:</strong> Prioritas keterbacaan teks Arab RTL, jarak baris lega, dan akses 1-tap ke fitur inti.</li>
+        <li><strong>Offline-First Mutlak:</strong> Seluruh bab, indeks pencarian, bookmark, dan antrean acara berjalan di lokal (IndexedDB / Service Worker).</li>
+        <li><strong>Kejujuran Sumber (Anti-Halusinasi):</strong> Teks kitab/sanad yang belum diverifikasi dari salinan fisik/PDF wajib memakai flag <code class="inline">draft_needs_review</code>.</li>
+      </ul>
+      <div class="sample-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — زَنْوِرْ (ZanDev)</div>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span> Arsitektur Bab (BAB-01 s/d BAB-10)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Cakupan Bab</th>
+            <th>Tag Pencarian</th>
+            <th>Status Konten</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="inline">BAB-01</code></td><td>Muqaddimah, sanad, adab majelis &amp; panduan navigasi</td><td><code class="inline">#umum #adab</code></td><td>Seed</td></tr>
+          <tr><td><code class="inline">BAB-02</code></td><td>Inti Kitab Gresik: Tartibul Fawatih, lamaran/nikah, tahlil, Doa Wahbah, talqin, haul</td><td><code class="inline">#gresik #haul #tahlil</code></td><td>Cek Naskah</td></tr>
+          <tr><td><code class="inline">BAB-03</code></td><td>Doa &amp; sambutan acara tertentu (rumah baru, safar, syukuran, aqiqah, tolak bala)</td><td><code class="inline">#mc #syukuran</code></td><td>Seed + Draft</td></tr>
+          <tr><td><code class="inline">BAB-04</code></td><td>Maulid singkat / <em>srokolan</em> &amp; mahalul qiyam</td><td><code class="inline">#maulid #srokolan</code></td><td>Seed + Draft</td></tr>
+          <tr><td><code class="inline">BAB-05</code></td><td>Wirid &amp; hizb muktabar (ratib + opsi hizb dengan catatan ijazah)</td><td><code class="inline">#wirid #hizb</code></td><td>Varian / Ijazah</td></tr>
+          <tr><td><code class="inline">BAB-06</code></td><td>Khutbah Jumat, Idul Fitri, Idul Adha &amp; bilal (pembeda tradisi NU)</td><td><code class="inline">#jumat #ied #bilal</code></td><td>Template + Varian</td></tr>
+          <tr><td><code class="inline">BAB-07</code></td><td>Imam rawatib harian, tarawih &amp; bilal tarawih + witir</td><td><code class="inline">#imam #tarawih</code></td><td>Seed</td></tr>
+          <tr><td><code class="inline">BAB-08</code></td><td>Wirid setelah shalat bagi imam rawatib (versi ringkas &amp; lengkap)</td><td><code class="inline">#badashalat #dzikir</code></td><td>Seed</td></tr>
+          <tr><td><code class="inline">BAB-09</code></td><td>Qunut Shubuh (standar &amp; variasi tambahan)</td><td><code class="inline">#qunut #shubuh</code></td><td>Varian</td></tr>
+          <tr><td><code class="inline">BAB-10</code></td><td>Doa penyembuhan, perlindungan, ketenangan &amp; hajat</td><td><code class="inline">#sakit #ruqyah #hajat</code></td><td>Seed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span> Skema Data Konten (JSON)</h2>
+      <p>Gunakan satu kontrak data untuk <em>Reader</em>, <em>Search</em>, <em>Variants</em>, dan <em>Playlist Acara</em>.</p>
+      <pre id="json-schema">{
+  "id": "bab06-bilal-jumat-vs-ied",
+  "babCode": "BAB-06",
+  "babTitle": "Khutbah & Bilal (Jumat vs Ied)",
+  "titleId": "Perbedaan Bacaan Bilal Jumat & Idul Fitri/Adha",
+  "titleAr": "إرشاد البلال للجمعة والعيدين",
+  "tags": ["jumat", "ied", "bilal", "khutbah", "nu"],
+  "sourceNote": "Template struktur; verifikasi lafaz lokal sebelum rilis.",
+  "verificationStatus": "draft_needs_review",
+  "variants": [
+    { "key": "jumat", "label": "Bilal Jumat" },
+    { "key": "ied", "label": "Bilal Ied (Fitri/Adha)" }
+  ],
+  "sections": [
+    {
+      "order": 1,
+      "variantKey": "jumat",
+      "label": "Sebelum Khutbah Pertama",
+      "arabic": "",
+      "latin": "",
+      "translation": ""
+    }
+  ]
+}</pre>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span> Fitur Inti &amp; Acceptance Criteria</h2>
+      <ul>
+        <li><strong>Instant Offline Search:</strong> Pencarian judul ID, istilah Arab/pesantren, kode bab, dan tag dalam &lt; 100ms (MiniSearch / Fuse.js).</li>
+        <li><strong>Majelis Reader:</strong> Toggle Arab / Latin / Terjemahan, skala font Arab, mode <code class="inline">ZanDev Dark</code> / <code class="inline">Sepia</code> / <code class="inline">Light</code>, Wake Lock API, dan Auto-Scroll.</li>
+        <li><strong>Variant Switcher:</strong> Tab/toggle tegas untuk memisahkan teks pokok vs tambahan (khusus <code class="inline">BAB-05</code>, <code class="inline">BAB-06</code>, <code class="inline">BAB-09</code>).</li>
+        <li><strong>Antrean Acara (Playlist):</strong> Susun urutan bacaan untuk satu hajatan (misal: Pembuka → Sambutan → Doa) di <code class="inline">localStorage</code>/IndexedDB.</li>
+        <li><strong>Print Saku A5:</strong> Layout <code class="inline">@media print</code> bersih untuk mencetak 1 bab atau 1 antrean acara.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span> Design System (ZanDev)</h2>
+      <div class="swatch-row">
+        <div class="swatch">
+          <div class="swatch-bar" style="background:#0f1311;"></div>
+          <strong>ZanDev Dark (Default)</strong><br />
+          <small style="color:var(--muted)">BG #0F1311 · Accent #34D399</small>
+        </div>
+        <div class="swatch">
+          <div class="swatch-bar" style="background:#f4ecd8;"></div>
+          <strong>Majelis Sepia</strong><br />
+          <small style="color:var(--muted)">BG #F4ECD8 · Ink #3B2F2F</small>
+        </div>
+        <div class="swatch">
+          <div class="swatch-bar" style="background:#faf9f6;"></div>
+          <strong>Clean Light</strong><br />
+          <small style="color:var(--muted)">BG #FAF9F6 · Accent #1B4D3E</small>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span> Guardrail Rilis</h2>
+      <div class="callout">
+        Jangan mengarang redaksi Arab, sanad, atau ijazah khusus yang belum diverifikasi. Pertahankan badge <code class="inline">draft_needs_review</code> sampai naskah fisik/PDF <em>As-Sabilul Wadhih</em> dan catatan ijazah dicocokkan.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function copySchema() {
+      const text = document.getElementById("json-schema").innerText;
+      navigator.clipboard?.writeText(text);
+      alert("JSON Schema tersalin.");
+    }
+  </script>
+</body>
+</html>
