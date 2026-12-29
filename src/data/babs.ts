@@ -12,9 +12,9 @@ export const BAB_LIST: BabMeta[] = [
   {
     code: 'BAB-02',
     title: 'Inti As-Sabilul Wadhih',
-    subtitle: 'Tartibul Fawatih, Tahlil & Wahbah, Khitbah, Akad Nikah & Haul',
-    tags: ['gresik', 'haul', 'tahlil', 'nikah', 'lamaran'],
-    statusLabel: '5 Naskah Lengkap',
+    subtitle: 'Salinan ASLI Gresik: Tartibul Fawatih (13 momen), Doa Wahbah, Ziarah Auliya, Khitbah & Nikah',
+    tags: ['gresik', 'sabilulwadhih', 'asli', 'haul', 'tahlil', 'nikah', 'lamaran'],
+    statusLabel: 'Naskah Asli PDF',
     iconName: 'ScrollText',
   },
   {
@@ -85,6 +85,7 @@ export const BAB_LIST: BabMeta[] = [
 
 export const POPULAR_TAGS: string[] = [
   'semua',
+  'sabilulwadhih',
   'gresik',
   'tahlil',
   'haul',

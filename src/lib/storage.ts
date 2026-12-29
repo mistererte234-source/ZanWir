@@ -19,12 +19,13 @@ const STARTER_PLAYLISTS: EventPlaylist[] = [
   },
   {
     id: 'starter-tahlil-haul',
-    name: 'Tahlilan 3/7/40/100/1000 & Haul',
-    description: 'Alur utuh majelis kematian: Pengantar, Tartibul Fawatih, Tahlil & Doa Wahbah',
+    name: 'Tahlilan & Doa Wahbah (Asli Gresik)',
+    description: 'Alur utuh: Pengantar, Tartibul Fawatih Asli, Tahlil & Doa Wahbah Asli (hal. 45–51)',
     itemIds: [
       'bab02-peringatan-kematian-haul',
-      'bab02-tartibul-fawatih',
+      'sw-tartibul-fawatih-asli',
       'bab02-tahlil-doa-wahbah',
+      'sw-doa-wahbah-asli',
     ],
     updatedAt: Date.now(),
   },

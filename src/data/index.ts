@@ -1,5 +1,9 @@
 import type { ZanWirItem } from '../types/content';
 import { BAB_LIST, POPULAR_TAGS } from './babs';
+import { FAWATIH_ASLI_ITEMS } from './sabilulWadhihFawatih';
+import { WAHBAH_WITIR_ITEMS } from './sabilulWadhihWahbah';
+import { KHUTBAH_NIKAH_ASLI_ITEMS } from './sabilulWadhihKhutbah';
+import { EXTRAS_ASLI_ITEMS } from './sabilulWadhihExtras';
 import { BAB02_ACARA_ITEMS } from './bab02Acara';
 import { ACARA_ITEMS } from './acaraTemplates';
 import { ITEMS_PART_1 } from './itemsPart1';
@@ -13,6 +17,10 @@ const basePart1 = ITEMS_PART_1.filter(
 
 export const ZANWIR_ITEMS: ZanWirItem[] = [
   ...basePart1,
+  ...FAWATIH_ASLI_ITEMS,
+  ...WAHBAH_WITIR_ITEMS,
+  ...KHUTBAH_NIKAH_ASLI_ITEMS,
+  ...EXTRAS_ASLI_ITEMS,
   ...BAB02_ACARA_ITEMS,
   ...ACARA_ITEMS,
   ...ITEMS_PART_2,
