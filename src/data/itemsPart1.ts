@@ -429,7 +429,15 @@ export const ITEMS_PART_1: ZanWirItem[] = [
         label: 'Doa Selamat & Penutup Doa',
         arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ۝ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ ۝ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ، وَسَلَامٌ عَلَى الْمُرْسَلِينَ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الْفَاتِحَةَ',
         latin: 'Rabbanā ātinā fid-dunyā ḥasanatan wa fil-ākhirati ḥasanatan wa qinā ‘ażāban-nār. Wa ṣallallāhu ‘alā sayyidinā Muḥammadin wa ‘alā ālihi wa ṣaḥbihi wa sallam. Subḥāna rabbika rabbil-‘izzati ‘ammā yaṣifūn, wa salāmun ‘alal-mursalīn, wal-ḥamdu lillāhi rabbil-‘ālamīn. Al-Fātiḥah.',
-        translation: 'Tutup bersama dengan membaca Surah Al-Fatihah, lalu ucapkan salam: Wassalamu‘alaikum warahmatullahi wabarakatuh.',
+        translation: 'Tutup bersama dengan membaca Surah Al-Fatihah, lalu lanjutkan ke kata penutup acara di bawah.',
+      },
+      {
+        order: 12,
+        variantKey: 'jamaah',
+        label: 'Kata Penutup Sambutan & Salam Akhir',
+        arabic: 'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ ۝ وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
+        latin: '“Demikian rangkaian doa bersama malam ini. Atas nama keluarga Bapak/Ibu (............), kami mengucapkan jazākumullāhu khairan katsīrā atas kehadiran dan keikhlasan doa Bapak-bapak, Ibu-ibu, serta saudara sekalian. Mohon maaf lahir dan batin apabila ada kekurangan dalam tempat, penyambutan, maupun hidangan yang kami sajikan. Semoga langkah kita menjadi amal kebaikan dan dibalas berlipat ganda oleh Allah SWT. Selanjutnya kami persilakan untuk menikmati hidangan yang telah disiapkan. Wallāhul muwaffiq ilā aqwamit-ṭarīq, wassalāmu ‘alaikum wa raḥmatullāhi wa barakātuh.”',
+        translation: 'Isi titik-titik dengan nama shohibul bait (tuan rumah), lalu tutup bersama dengan doa Kafaratul Majelis dan salam.',
       },
       {
         order: 1,
