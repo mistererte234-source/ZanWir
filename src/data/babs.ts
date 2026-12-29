@@ -89,6 +89,7 @@ export const POPULAR_TAGS: string[] = [
   'tahlil',
   'haul',
   'syukuran',
+  '4bulanan',
   'maulid',
   'wirid',
   'hizb',

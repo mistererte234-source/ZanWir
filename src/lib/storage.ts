@@ -9,6 +9,17 @@ const KEYS = {
 
 const STARTER_PLAYLISTS: EventPlaylist[] = [
   {
+    id: 'starter-4bulanan-berliana',
+    name: 'Syukuran 4 Bulanan — Berliana Fika',
+    description: 'Rabu, 30 Des 2026 · Ba‘da Isya · Perum Griya Airlangga C12, Surabaya',
+    itemIds: [
+      'bab01-muqaddimah-adab',
+      'bab02-tartibul-fawatih',
+      'bab03-walimatul-hamli-4bulan',
+    ],
+    updatedAt: Date.now(),
+  },
+  {
     id: 'starter-tahlil-haul',
     name: 'Tahlilan & Doa Arwah',
     description: 'Urutan umum majelis tahlil & haul berbasis As-Sabilul Wadhih',
@@ -69,7 +80,12 @@ export function saveBookmarks(ids: string[]): void {
 
 export function loadPlaylists(): EventPlaylist[] {
   const saved = safeRead<EventPlaylist[] | null>(KEYS.playlists, null);
-  return saved ?? STARTER_PLAYLISTS;
+  if (!saved) return STARTER_PLAYLISTS;
+  const has4Bulanan = saved.some((pl) => pl.id === 'starter-4bulanan-berliana');
+  if (!has4Bulanan) {
+    return [STARTER_PLAYLISTS[0], ...saved];
+  }
+  return saved;
 }
 
 export function savePlaylists(playlists: EventPlaylist[]): void {
