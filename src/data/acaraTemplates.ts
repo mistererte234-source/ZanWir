@@ -458,4 +458,142 @@ export const ACARA_ITEMS: ZanWirItem[] = [
       ],
     }),
   },
+
+  // 8. MEGENGAN / RUWAHAN / TARHIB RAMADHAN
+  {
+    id: 'bab03-megengan-ruwahan-ramadhan',
+    babCode: 'BAB-03',
+    babTitle: 'Doa & Sambutan Acara',
+    titleId: 'Megengan / Ruwahan — Menyambut Ramadhan',
+    titleAr: 'تَرْحِيبُ رَمَضَانَ وَالرُّوْحَةُ',
+    summary: 'Naskah utuh tradisi megengan/ruwahan/munggahan jelang bulan suci Ramadhan lengkap dalil QS. Al-Baqarah: 183, kirim doa leluhur, dan doa Ramadhan.',
+    tags: ['mc', 'syukuran', 'ramadhan', 'megengan', 'ruwahan', 'munggahan'],
+    sourceNote: 'Tradisi Megengan / Ruwahan / Munggahan warga NU menjelang bulan suci Ramadhan.',
+    verificationStatus: 'verified_standard',
+    sections: makeStandardSections({
+      dalil: {
+        variantKey: 'jamaah',
+        label: 'Dalil Khusus Acara (QS. Al-Baqarah: 183)',
+        arabic: 'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ',
+        latin: 'Yā ayyuhallażīna āmanū kutiba ‘alaikumuṣ-ṣiyāmu kamā kutiba ‘alallażīna min qablikum la‘allakum tattaqūn. (QS. Al-Baqarah: 183)',
+        translation: '“Wahai orang-orang yang beriman, diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa.”',
+      },
+      pengantar: {
+        variantKey: 'jamaah',
+        label: 'Kata Pengantar Pemimpin Doa',
+        arabic: '',
+        latin: '“Bapak-bapak, Ibu-ibu warga (............) yang kami hormati. Malam ini kita berkumpul dalam rangka megengan / ruwahan menyambut datangnya bulan suci Ramadhan. Selain mempererat silaturahmi dan saling memaafkan lahir batin, kita juga mengirim doa bagi para orang tua serta leluhur kita yang telah mendahului, memohon agar kita dipertemukan dengan Ramadhan dalam keadaan sehat dan iman yang kuat.”',
+        translation: 'Isi titik-titik dengan nama kampung / RT / keluarga shohibul bait.',
+      },
+      tawassul: {
+        variantKey: 'jamaah',
+        label: 'Tawassul & Kirim Doa Leluhur',
+        arabic: 'إِلَى حَضْرَةِ النَّبِيِّ ﷺ وَجَمِيعِ الْأَوْلِيَاءِ وَالصَّالِحِينَ، ثُمَّ إِلَى أَرْوَاحِ آبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَمِيعِ أَهْلِ الْقُبُورِ مِنْ أَهْلِ (............)، لَهُمُ الْفَاتِحَةُ',
+        latin: 'Ilā ḥaḍratin-nabiyyi ﷺ wa jamī‘il-auliyā’i waṣ-ṣāliḥīn, tsumma ilā arwāḥi ābā’inā wa ummahātinā wa ajdādinā wa jamī‘i ahlil-qubūri min ahli (............), lahumul-Fātiḥah.',
+        translation: 'Khusus mengirim doa untuk para orang tua, leluhur, & ahli kubur warga (............). Al-Fatihah.',
+      },
+      doaInti: [
+        {
+          variantKey: 'jamaah',
+          label: 'Doa Menyambut Bulan Suci Ramadhan',
+          arabic: 'اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ. اللَّهُمَّ سَلِّمْنَا لِرَمَضَانَ، وَسَلِّمْ رَمَضَانَ لَنَا، وَتَسَلَّمْهُ مِنَّا مُتَقَبَّلًا. اللَّهُمَّ أَعِنَّا عَلَى الصِّيَامِ وَالْقِيَامِ وَقِرَاءَةِ الْقُرْآنِ',
+          latin: 'Allāhumma bārik lanā fī Rajaba wa Sya‘bāna wa ballighnā Ramaḍān. Allāhumma sallimnā li-Ramaḍān, wa sallim Ramaḍāna lanā, wa tasallamhu minnā mutaqabbalā. Allāhumma a‘innā ‘alaṣ-ṣiyāmi wal-qiyāmi wa qirā’atil-qur’ān.',
+          translation: 'Ya Allah, berkahilah kami di bulan Rajab dan Sya‘ban, serta sampaikanlah kami kepada bulan Ramadhan. Selamatkan kami untuk Ramadhan, selamatkan Ramadhan bagi kami, dan terimalah ibadah kami di dalamnya. Tolonglah kami dalam berpuasa, qiyamullail, dan membaca Al-Qur’an.',
+        },
+        DOA_SELAMAT_SECTION,
+      ],
+    }),
+  },
+
+  // 9. TIRAKATAN / TASYAKURAN 17 AGUSTUS (KEMERDEKAAN RI)
+  {
+    id: 'bab03-tirakatan-17-agustus',
+    babCode: 'BAB-03',
+    babTitle: 'Doa & Sambutan Acara',
+    titleId: 'Malam Tirakatan & Tasyakuran 17 Agustus (HUT RI)',
+    titleAr: 'دُعَاءُ ذِكْرَى اسْتِقْلَالِ الْجُمْهُورِيَّةِ الْإِنْدُونِيسِيَّةِ',
+    summary: 'Naskah utuh malam tirakatan 17 Agustus / HUT RI lengkap dalil QS. Al-Hujurat: 13, kirim doa para pahlawan, dan doa untuk negeri.',
+    tags: ['mc', 'syukuran', '17agustus', 'tirakatan', 'kemerdekaan', 'hutri'],
+    sourceNote: 'Tradisi Malam Tirakatan / Tasyakuran Kemerdekaan RI di kampung-kampung NU.',
+    verificationStatus: 'verified_standard',
+    sections: makeStandardSections({
+      dalil: {
+        variantKey: 'jamaah',
+        label: 'Dalil Khusus Acara (QS. Al-Hujurat: 13)',
+        arabic: 'يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ',
+        latin: 'Yā ayyuhan-nāsu innā khalaqnākum min żakariw wa unṡā wa ja‘alnākum syu‘ūbaw wa qabā’ila lita‘ārafū, inna akramakum ‘indallāhi atqākum. (QS. Al-Hujurat: 13)',
+        translation: '“Wahai manusia, sungguh Kami menciptakan kamu dari laki-laki dan perempuan serta menjadikanmu berbangsa-bangsa dan bersuku-suku agar saling mengenal. Sesungguhnya yang paling mulia di sisi Allah ialah yang paling bertakwa.”',
+      },
+      pengantar: {
+        variantKey: 'jamaah',
+        label: 'Kata Pengantar Pemimpin Doa',
+        arabic: '',
+        latin: '“Bapak-bapak, Ibu-ibu, tokoh masyarakat, dan pemuda warga (............) yang kami muliakan. Malam ini kita berkumpul dalam malam tirakatan dan tasyakuran kemerdekaan Republik Indonesia ke-(............). Mari kita mensyukuri nikmat kemerdekaan dengan mengirim doa kepada para pahlawan, pejuang, dan pendiri bangsa, sekaligus memohon agar Indonesia senantiasa aman, rukun, makmur, dan diberkahi Allah SWT.”',
+        translation: 'Isi titik-titik dengan nama kampung / RT dan usia HUT RI.',
+      },
+      tawassul: {
+        variantKey: 'jamaah',
+        label: 'Tawassul & Hadiah Al-Fatihah untuk Para Pahlawan',
+        arabic: 'إِلَى حَضْرَةِ النَّبِيِّ ﷺ، ثُمَّ إِلَى أَرْوَاحِ الشُّهَدَاءِ وَالْعُلَمَاءِ وَالْمُجَاهِدِينَ الَّذِينَ جَاهَدُوا لِاسْتِقْلَالِ بَلْدَتِنَا إِنْدُونِيسِيَا، لَهُمُ الْفَاتِحَةُ',
+        latin: 'Ilā ḥaḍratin-nabiyyi ﷺ, tsumma ilā arwāḥisy-syuhadā’i wal-‘ulamā’i wal-mujāhidīnallażīna jāhadū listiqlāli baldatinā Indūnīsiyā, lahumul-Fātiḥah.',
+        translation: 'Khusus untuk ruh para syuhada, ulama, dan pahlawan pejuang kemerdekaan Indonesia. Al-Fatihah.',
+      },
+      doaInti: [
+        {
+          variantKey: 'jamaah',
+          label: 'Doa Untuk Bangsa & Negara Indonesia',
+          arabic: 'اللَّهُمَّ اجْعَلْ بَلْدَتَنَا إِنْدُونِيسِيَا بَلْدَةً طَيِّبَةً وَرَبٌّ غَفُورٌ، آمِنَةً مُطْمَئِنَّةً سَخَاءً رَخَاءً، وَوَحِّدْ كَلِمَتَنَا، وَأَصْلِحْ وُلَاةَ أُمُورِنَا، وَارْحَمْ شُهَدَاءَنَا وَأَبْطَالَ وَطَنِنَا وَاجْعَلْ جَنَّتَكَ مَثْوَاهُمْ',
+          latin: 'Allāhummaj‘al baldatanā Indūnīsiyā baldatan ṭayyibatan wa rabbun ghafūr, āminatan muṭma’innatan sakhā’an rakhā’ā, wa waḥḥid kalimatanā, wa aṣliḥ wulāta umūrinā, warḥam syuhadā’anā wa abṭāla waṭaninā waj‘al jannataka maṡwāhum.',
+          translation: 'Ya Allah, jadikanlah negeri kami Indonesia negeri yang baik dan penuh ampunan, aman, tenteram, dan sejahtera. Persatukan langkah kami, bimbinglah para pemimpin kami, serta rahmatilah para syuhada dan pahlawan bangsa kami.',
+        },
+        DOA_SELAMAT_SECTION,
+      ],
+    }),
+  },
+
+  // 10. KEDATANGAN HAJI / UMRAH (WALIMATUN NAQI'AH)
+  {
+    id: 'bab03-kedatangan-haji-umrah',
+    babCode: 'BAB-03',
+    babTitle: 'Doa & Sambutan Acara',
+    titleId: 'Tasyakuran Kedatangan Haji / Umrah (Naqi‘ah)',
+    titleAr: 'وَلِيمَةُ النَّقِيعَةِ (الْقُدُومِ مِنَ الْحَجِّ)',
+    summary: 'Naskah utuh syukuran kepulangan dari ibadah haji/umrah lengkap dalil Haji Mabrur dan doa penerimaan ibadah (qabilallahu hajjaka).',
+    tags: ['mc', 'syukuran', 'haji', 'umrah', 'naqiah', 'pulanghaji'],
+    sourceNote: 'Tradisi Walimatun Naqi‘ah (syukuran kepulangan dari perjalanan jauh / ibadah haji & umrah).',
+    verificationStatus: 'verified_standard',
+    sections: makeStandardSections({
+      dalil: {
+        variantKey: 'jamaah',
+        label: 'Dalil Khusus Acara (Hadits Haji Mabrur)',
+        arabic: 'الْعُمْرَةُ إِلَى الْعُمْرَةِ كَفَّارَةٌ لِمَا بَيْنَهُمَا، وَالْحَجُّ الْمَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ',
+        latin: 'Al-‘umratu ilal-‘umrati kaffāratun limā bainahumā, wal-ḥajjul-mabrūru laisa lahū jazā’un illal-jannah. (HR. Bukhari & Muslim)',
+        translation: '“Antara umrah satu ke umrah berikutnya adalah penghapus dosa di antara keduanya, dan haji yang mabrur tidak ada balasan baginya melainkan surga.”',
+      },
+      pengantar: {
+        variantKey: 'jamaah',
+        label: 'Kata Pengantar Pemimpin Doa',
+        arabic: '',
+        latin: '“Hadirin yang dirahmati Allah. Malam ini kita berkumpul di kediaman Bapak/Ibu (............) dalam rangka tasyakuran atas kepulangan beliau dengan selamat dari menunaikan ibadah haji / umrah di Tanah Suci. Mari kita syukuri nikmat ini dan doakan semoga ibadahnya diterima menjadi haji/umrah yang mabrur, membawa keberkahan bagi keluarga, dan semoga kita semua diberi kesempatan menyusul ke Baitullah.”',
+        translation: 'Isi titik-titik dengan nama shohibul bait yang baru pulang haji/umrah.',
+      },
+      tawassul: {
+        variantKey: 'jamaah',
+        label: 'Tawassul & Hadiah Al-Fatihah',
+        arabic: 'إِلَى حَضْرَةِ النَّبِيِّ ﷺ، وَخُصُوصًا بِنِيَّةِ الْقَبُولِ وَالْبَرَكَةِ لِـ (............) وَأَهْلِهِ، وَأَنْ يَرْزُقَنَا اللَّهُ زِيَارَةَ الْحَرَمَيْنِ، لَهُمُ الْفَاتِحَةُ',
+        latin: 'Ilā ḥaḍratin-nabiyyi ﷺ, wa khuṣūṣan biniyyatil-qabūli wal-barakati li (............) wa ahlih, wa an yarzuqanallāhu ziyāratal-ḥaramain, lahumul-Fātiḥah.',
+        translation: 'Khusus memohon diterimanya ibadah haji/umrah Bapak/Ibu (............) dan semoga kita semua dapat berziarah ke Tanah Suci. Al-Fatihah.',
+      },
+      doaInti: [
+        {
+          variantKey: 'jamaah',
+          label: 'Doa Untuk Yang Baru Pulang Haji / Umrah',
+          arabic: 'قَبِلَ اللَّهُ حَجَّكَ وَعُمْرَتَكَ، وَغَفَرَ ذَنْبَكَ، وَأَخْلَفَ نَفَقَتَكَ. اللَّهُمَّ اجْعَلْهُ حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا وَذَنْبًا مَغْفُورًا، وَتِجَارَةً لَنْ تَبُورَ',
+          latin: 'Qabilallāhu ḥajjaka wa ‘umrataka, wa ghafara żanbaka, wa akhlafa nafaqataka. Allāhummaj‘alhu ḥajjan mabrūrā, wa sa‘yan masykūrā, wa żanban maghfūrā, wa tijāratan lan tabūr.',
+          translation: 'Semoga Allah menerima haji dan umrahmu, mengampuni dosamu, dan mengganti biaya perjalananmu. Ya Allah, jadikanlah haji yang mabrur, usaha yang disyukuri, dosa yang diampuni, dan perniagaan yang tak merugi.',
+        },
+        DOA_SELAMAT_SECTION,
+      ],
+    }),
+  },
 ];

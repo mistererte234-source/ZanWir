@@ -20,9 +20,9 @@ export const BAB_LIST: BabMeta[] = [
   {
     code: 'BAB-03',
     title: 'Acara & Walimah Kampung',
-    subtitle: '7 naskah utuh khas NU: Ngupati, Mitoni, Aqiqah, Khitan, Rumah Baru, Safar & Slametan',
-    tags: ['mc', 'syukuran', 'aqiqah', 'khitan', 'mitoni', 'wakirah', 'safar'],
-    statusLabel: '7 Naskah Lengkap',
+    subtitle: '10 naskah utuh khas NU: Ngupati, Mitoni, Aqiqah, Khitan, Rumah Baru, Safar, Pulang Haji, Megengan, 17 Agustus & Slametan',
+    tags: ['mc', 'syukuran', 'aqiqah', 'khitan', 'mitoni', 'wakirah', 'safar', 'ramadhan', '17agustus'],
+    statusLabel: '10 Naskah Lengkap',
     iconName: 'Users',
   },
   {
@@ -95,6 +95,9 @@ export const POPULAR_TAGS: string[] = [
   'khitan',
   'wakirah',
   'safar',
+  'pulanghaji',
+  'megengan',
+  '17agustus',
   'tolakbala',
   'maulid',
   'wirid',
