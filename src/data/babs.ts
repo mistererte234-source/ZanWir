@@ -12,9 +12,9 @@ export const BAB_LIST: BabMeta[] = [
   {
     code: 'BAB-02',
     title: 'Inti As-Sabilul Wadhih',
-    subtitle: 'Tartibul Fawatih, lamaran, nikah, tahlil, talqin & haul',
-    tags: ['gresik', 'haul', 'tahlil'],
-    statusLabel: 'Cek Naskah',
+    subtitle: 'Tartibul Fawatih, Tahlil & Wahbah, Khitbah, Akad Nikah & Haul',
+    tags: ['gresik', 'haul', 'tahlil', 'nikah', 'lamaran'],
+    statusLabel: '5 Naskah Lengkap',
     iconName: 'ScrollText',
   },
   {

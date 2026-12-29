@@ -19,10 +19,10 @@ const STARTER_PLAYLISTS: EventPlaylist[] = [
   },
   {
     id: 'starter-tahlil-haul',
-    name: 'Tahlilan & Doa Arwah',
-    description: 'Urutan umum majelis tahlil & haul berbasis As-Sabilul Wadhih',
+    name: 'Tahlilan 3/7/40/100/1000 & Haul',
+    description: 'Alur utuh majelis kematian: Pengantar, Tartibul Fawatih, Tahlil & Doa Wahbah',
     itemIds: [
-      'bab01-muqaddimah-adab',
+      'bab02-peringatan-kematian-haul',
       'bab02-tartibul-fawatih',
       'bab02-tahlil-doa-wahbah',
     ],
@@ -30,12 +30,10 @@ const STARTER_PLAYLISTS: EventPlaylist[] = [
   },
   {
     id: 'starter-syukuran-rumah',
-    name: 'Syukuran Rumah Baru',
-    description: 'Pembuka, Tartibul Fawatih & doa menempati rumah baru',
+    name: 'Syukuran Rumah Baru (Wakirah)',
+    description: 'Naskah utuh siap baca dari salam pembuka sampai penutup',
     itemIds: [
-      'bab01-muqaddimah-adab',
       'bab03-syukuran-rumah-safar',
-      'bab02-tartibul-fawatih',
     ],
     updatedAt: Date.now(),
   },
