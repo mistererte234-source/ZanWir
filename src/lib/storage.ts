@@ -9,9 +9,9 @@ const KEYS = {
 
 const STARTER_PLAYLISTS: EventPlaylist[] = [
   {
-    id: 'starter-4bulanan-berliana',
-    name: 'Syukuran 4 Bulanan — Berliana Fika',
-    description: 'Naskah utuh siap baca · Rabu, 30 Des 2026 · Ba‘da Isya · Griya Airlangga C12',
+    id: 'starter-4bulanan',
+    name: 'Syukuran 4 Bulanan Kehamilan',
+    description: 'Naskah utuh siap baca (Ngupati / Walimatul Hamli)',
     itemIds: [
       'bab03-walimatul-hamli-4bulan',
     ],
@@ -79,15 +79,15 @@ export function saveBookmarks(ids: string[]): void {
 export function loadPlaylists(): EventPlaylist[] {
   const saved = safeRead<EventPlaylist[] | null>(KEYS.playlists, null);
   if (!saved) return STARTER_PLAYLISTS;
-  const idx = saved.findIndex((pl) => pl.id === 'starter-4bulanan-berliana');
-  if (idx === -1) {
-    return [STARTER_PLAYLISTS[0], ...saved];
-  }
-  const existing = saved[idx];
-  if (existing.itemIds.length === 3 && existing.itemIds[0] === 'bab01-muqaddimah-adab') {
+  const oldIdx = saved.findIndex((pl) => pl.id === 'starter-4bulanan-berliana');
+  if (oldIdx !== -1) {
     const copy = [...saved];
-    copy[idx] = STARTER_PLAYLISTS[0];
+    copy[oldIdx] = STARTER_PLAYLISTS[0];
     return copy;
+  }
+  const has4Bulanan = saved.some((pl) => pl.id === 'starter-4bulanan');
+  if (!has4Bulanan) {
+    return [STARTER_PLAYLISTS[0], ...saved];
   }
   return saved;
 }
