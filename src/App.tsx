@@ -30,6 +30,7 @@ import { PlaylistsView } from './components/PlaylistsView';
 import { PrintDocument } from './components/PrintDocument';
 import { ReaderView } from './components/ReaderView';
 import { SettingsSheet } from './components/SettingsSheet';
+import { SplashScreen } from './components/SplashScreen';
 
 type MainTab = 'beranda' | 'bookmark' | 'antrean';
 
@@ -56,8 +57,19 @@ export function App() {
   const [printPayload, setPrintPayload] = useState<{ title: string; items: ZanWirItem[] } | null>(null);
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showSplash, setShowSplash] = useState(true);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const goHome = () => {
+    setActiveItemId(null);
+    setActiveSequence(null);
+    setTab('beranda');
+    setQuery('');
+    setActiveTag('semua');
+    setSelectedBab(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Sync theme to <html data-theme="..."> and meta theme-color
   useEffect(() => {
@@ -231,6 +243,7 @@ export function App() {
             setActiveItemId(null);
             setActiveSequence(null);
           }}
+          onGoHome={goHome}
           onToggleBookmark={toggleBookmark}
           onUpdateSettings={updateSettings}
           onOpenSettings={() => setSettingsOpen(true)}
@@ -252,16 +265,24 @@ export function App() {
           title={printPayload?.title ?? activeItem.titleId}
           items={printPayload?.items ?? [activeItem]}
         />
+        {showSplash && <SplashScreen onDone={() => setShowSplash(false)} />}
       </>
     );
   }
 
   return (
     <div className="min-h-screen pb-28 no-print">
+      {showSplash && <SplashScreen onDone={() => setShowSplash(false)} />}
       {/* Sticky Translucent App Header */}
       <header className="sticky top-0 z-20 glass border-b pt-safe">
         <div className="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={goHome}
+            className="pressable flex items-center gap-3 min-w-0 text-left rounded-2xl py-1 pr-2 -ml-1"
+            title="Kembali ke Dashboard Awal"
+            aria-label="Kembali ke Dashboard Awal"
+          >
             <img
               src="/logo-mark.webp"
               alt="ZanWir Logo"
@@ -288,7 +309,7 @@ export function App() {
                 Panduan Majelis &amp; Wirid · As-Sabilul Wadhih
               </p>
             </div>
-          </div>
+          </button>
 
           <button
             type="button"

@@ -28,6 +28,7 @@ interface ReaderViewProps {
   playlists: EventPlaylist[];
   sequenceLabel?: string;
   onBack: () => void;
+  onGoHome: () => void;
   onToggleBookmark: (id: string) => void;
   onUpdateSettings: (patch: Partial<ReaderSettings>) => void;
   onOpenSettings: () => void;
@@ -45,6 +46,7 @@ export function ReaderView({
   playlists,
   sequenceLabel,
   onBack,
+  onGoHome,
   onToggleBookmark,
   onUpdateSettings,
   onOpenSettings,
@@ -173,18 +175,27 @@ export function ReaderView({
           </button>
 
           <div className="flex items-center gap-2 min-w-0">
-            <span
-              className="font-mono-code text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0"
-              style={{
-                color: 'var(--accent)',
-                background: 'var(--accent-soft)',
-                borderColor: 'var(--accent-border)',
-              }}
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="pressable inline-flex items-center gap-1.5 h-9 px-2 rounded-xl shrink-0"
+              title="Kembali ke Beranda ZanWir"
+              aria-label="Kembali ke Beranda ZanWir"
             >
-              {item.babCode}
-            </span>
+              <img src="/logo-mark.webp" alt="ZanWir" className="w-6 h-6 object-contain" />
+              <span
+                className="font-mono-code text-[11px] font-medium px-1.5 py-0.5 rounded-md border"
+                style={{
+                  color: 'var(--accent)',
+                  background: 'var(--accent-soft)',
+                  borderColor: 'var(--accent-border)',
+                }}
+              >
+                {item.babCode}
+              </span>
+            </button>
             {sequenceLabel && (
-              <span className="text-[11px] truncate hidden xs:inline" style={{ color: 'var(--muted)' }}>
+              <span className="text-[11px] truncate hidden sm:inline" style={{ color: 'var(--muted)' }}>
                 {sequenceLabel}
               </span>
             )}
