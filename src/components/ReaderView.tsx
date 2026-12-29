@@ -58,6 +58,7 @@ export function ReaderView({
   const [barsVisible, setBarsVisible] = useState(true);
   const [autoScroll, setAutoScroll] = useState(false);
   const [playlistModalOpen, setPlaylistModalOpen] = useState(false);
+  const [showSourceInfo, setShowSourceInfo] = useState(false);
   const [newPlaylistName, setNewPlaylistName] = useState('');
   const [counts, setCounts] = useState<Record<number, number>>({});
   const lastScrollY = useRef(0);
@@ -67,6 +68,7 @@ export function ReaderView({
   useEffect(() => {
     setActiveVariant(item.variants?.[0]?.key ?? '');
     setAutoScroll(false);
+    setShowSourceInfo(false);
     setCounts({});
     setBarsVisible(true);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -241,92 +243,79 @@ export function ReaderView({
           setBarsVisible((v) => !v);
         }}
       >
-        {/* Header Card */}
-        <div
-          className="rounded-3xl p-5 border mb-4"
-          style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-        >
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span
-              className="font-mono-code text-[11px] font-medium px-2.5 py-0.5 rounded-full border"
+        {/* Compact Buku Saku Title Header (no noisy meta clutter) */}
+        <div className="mb-5 pt-1">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <span
+                  className="font-mono-code text-[11px] font-semibold"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {item.babCode} · {item.babTitle}
+                </span>
+                {item.verificationStatus === 'draft_needs_review' && (
+                  <span
+                    className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border"
+                    style={{
+                      color: 'var(--warn)',
+                      background: 'var(--warn-soft)',
+                      borderColor: 'var(--warn-border)',
+                    }}
+                  >
+                    <AlertTriangle className="w-2.5 h-2.5" />
+                    Perlu Cek
+                  </span>
+                )}
+              </div>
+              <h1 className="text-[22px] sm:text-[26px] font-bold leading-snug tracking-tight">
+                {item.titleId}
+              </h1>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowSourceInfo((v) => !v)}
+              className="pressable shrink-0 h-8 px-2.5 rounded-full text-[11px] font-semibold border mt-1"
               style={{
-                color: 'var(--accent)',
-                background: 'var(--accent-soft)',
-                borderColor: 'var(--accent-border)',
+                color: showSourceInfo ? 'var(--accent)' : 'var(--muted)',
+                background: showSourceInfo ? 'var(--accent-soft)' : 'var(--surface)',
+                borderColor: showSourceInfo ? 'var(--accent-border)' : 'var(--border)',
               }}
             >
-              {item.babCode} · {item.babTitle}
-            </span>
-            {item.verificationStatus === 'draft_needs_review' ? (
-              <span
-                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"
-                style={{
-                  color: 'var(--warn)',
-                  background: 'var(--warn-soft)',
-                  borderColor: 'var(--warn-border)',
-                }}
-              >
-                <AlertTriangle className="w-3 h-3" />
-                draft_needs_review
-              </span>
-            ) : (
-              <span
-                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"
-                style={{
-                  color: 'var(--gold)',
-                  background: 'var(--gold-soft)',
-                  borderColor: 'var(--gold-border)',
-                }}
-              >
-                <Check className="w-3 h-3" />
-                Teks Baku / Panduan
-              </span>
-            )}
+              {showSourceInfo ? 'Tutup Info' : 'Info'}
+            </button>
           </div>
-
-          <h1 className="text-[22px] sm:text-[26px] font-bold leading-snug tracking-tight mb-2">
-            {item.titleId}
-          </h1>
 
           {item.titleAr && (
             <p
-              className="font-arabic text-[24px] sm:text-[28px] leading-[2] mb-2"
+              className="font-arabic text-[24px] sm:text-[28px] leading-[1.9] mt-1"
               style={{ color: 'var(--gold)' }}
             >
               {item.titleAr}
             </p>
           )}
 
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-            {item.summary}
-          </p>
-
-          {/* Source & verification note */}
-          <div
-            className="mt-4 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed border"
-            style={{
-              borderColor: item.verificationStatus === 'draft_needs_review' ? 'var(--warn-border)' : 'var(--border)',
-              background: item.verificationStatus === 'draft_needs_review' ? 'var(--warn-soft)' : 'var(--surface-2)',
-              color: 'var(--text-soft)',
-            }}
-          >
-            <strong className="font-semibold">Sumber: </strong>
-            {item.sourceNote}
-            {item.sourceRef ? ` (${item.sourceRef})` : ''}
-          </div>
-
-          {/* Optional Ijazah Warning (BAB-05) */}
-          {item.ijazahNote && (
+          {showSourceInfo && (
             <div
-              className="mt-3 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed border flex items-start gap-2.5"
+              className="mt-3 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed border space-y-2 animate-fade-up"
               style={{
-                borderColor: 'var(--gold-border)',
-                background: 'var(--gold-soft)',
-                color: 'var(--text)',
+                borderColor: 'var(--border)',
+                background: 'var(--surface)',
+                color: 'var(--text-soft)',
               }}
             >
-              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--gold)' }} />
-              <span>{item.ijazahNote}</span>
+              <p>{item.summary}</p>
+              <p style={{ color: 'var(--muted)' }}>
+                <strong style={{ color: 'var(--text-soft)' }}>Sumber: </strong>
+                {item.sourceNote}
+                {item.sourceRef ? ` (${item.sourceRef})` : ''}
+              </p>
+              {item.ijazahNote && (
+                <p className="flex items-start gap-2 pt-1" style={{ color: 'var(--gold)' }}>
+                  <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{item.ijazahNote}</span>
+                </p>
+              )}
             </div>
           )}
         </div>
