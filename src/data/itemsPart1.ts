@@ -68,7 +68,7 @@ export const ITEMS_PART_1: ZanWirItem[] = [
         label: 'Keterangan Kitab',
         arabic: '',
         latin: 'Rujukan utama ZanWir terinspirasi dari tradisi kitab As-Sabilul Wadhih karya Al-Habib Syech bin Abu Bakar bin Muhammad Assegaf (Gresik) yang populer sebagai pegangan majelis masyarakat.',
-        translation: 'Apabila lo punya cetakan/PDF kitabnya, tinggal kirim teks silsilah sanad aslinya untuk gw masukkan persis kata per kata.',
+        translation: 'Silakan cocokkan urutan dan silsilah sanad dengan cetakan fisik kitab As-Sabilul Wadhih pegangan majelis setempat.',
       },
     ],
   },

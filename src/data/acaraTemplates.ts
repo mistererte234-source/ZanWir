@@ -87,6 +87,7 @@ const DOA_SELAMAT_SECTION: Omit<ContentSection, 'order'> = {
 
 function makeStandardSections(opts: {
   dalil: Omit<ContentSection, 'order'>;
+  sambutanTuanRumah?: Omit<ContentSection, 'order'>;
   pengantar: Omit<ContentSection, 'order'>;
   tawassul: Omit<ContentSection, 'order'>;
   intiBacaan?: Omit<ContentSection, 'order'>[];
@@ -96,6 +97,7 @@ function makeStandardSections(opts: {
   const ordered: Omit<ContentSection, 'order'>[] = [
     MUKADDIMAH_SECTION,
     opts.dalil,
+    ...(opts.sambutanTuanRumah ? [opts.sambutanTuanRumah] : []),
     opts.pengantar,
     opts.tawassul,
     AL_FATIHAH_SECTION,
@@ -122,7 +124,7 @@ export const ACARA_ITEMS: ZanWirItem[] = [
     babTitle: 'Doa & Sambutan Acara',
     titleId: 'Ngupati — Syukuran 4 Bulan Kehamilan',
     titleAr: 'وَلِيمَةُ الْحَمْلِ لِأَرْبَعَةِ أَشْهُرٍ',
-    summary: 'Naskah utuh dengan dalil khusus 120 hari (peniupan ruh), Al-Insyirah 7×, doa 4 bulanan, dan penutup sambutan.',
+    summary: 'Naskah utuh siap pakai: dalil 120 hari, sambutan tuan rumah, pilihan surat (Yasin/Yusuf/Maryam/Luqman), Al-Insyirah 7×, dan doa 4 bulan versi lengkap.',
     tags: ['mc', 'syukuran', 'kehamilan', '4bulanan', 'ngupati'],
     sourceNote: 'Tradisi Walimatul Hamli / Ngupati warga NU. Semua nama shohibul bait & ibu hamil memakai titik-titik (............).',
     verificationStatus: 'verified_standard',
@@ -138,12 +140,19 @@ export const ACARA_ITEMS: ZanWirItem[] = [
         latin: 'Inna aḥadakum yujma‘u khalquhū fī baṭni ummihī arba‘īna yauman... tsumma yursalu ilaihil-malaku fayanfukhu fīhir-rūḥ. (HR. Al-Bukhari no. 3208, Kitab Bad’ul Khalq, Bab Dzikr al-Malā’ikah; HR. Muslim no. 2643, Kitab Al-Qadar — juga Hadits ke-4 Al-Arba‘īn An-Nawawiyyah)',
         translation: '“Sesungguhnya penciptaan salah seorang kalian dihimpun di perut ibunya selama 40 hari... kemudian diutuslah malaikat kepadanya untuk meniupkan ruh ke dalamnya (di usia 4 bulan / 120 hari).”',
       },
+      sambutanTuanRumah: {
+        variantKey: 'jamaah',
+        label: 'Sambutan Tuan Rumah (Opsional / Perwakilan Keluarga)',
+        arabic: '',
+        latin: '“Assalamu‘alaikum warahmatullahi wabarakatuh. Terima kasih kami sampaikan kepada Bapak-bapak, Ibu-ibu, dan saudara sekalian yang telah berkenan hadir memenuhi undangan keluarga kami dalam rangka tasyakuran empat bulan kehamilan (ngupati) istri/putri kami, Ibu (............). Kami mohon doa restunya agar ibu dan calon buah hati selalu sehat, selamat, serta dimudahkan hingga persalinan nanti. Mohon maaf apabila dalam penyambutan dan hidangan terdapat kekurangan.”',
+        translation: 'Dibacakan oleh shohibul bait atau perwakilannya sebelum acara dipimpin.',
+      },
       pengantar: {
         variantKey: 'jamaah',
         label: 'Kata Pengantar Pemimpin Doa',
         arabic: '',
-        latin: '“Bapak-bapak, Ibu-ibu, dan saudara sekalian yang kami hormati. Malam ini kita berkumpul memenuhi undangan keluarga Bapak/Ibu (............) dalam rangka tasyakuran empat bulan kehamilan (ngupati) untuk Ibu (............). Sesuai hadits riwayat Imam Al-Bukhari nomor 3208 dan Imam Muslim nomor 2643 di atas, pada usia empat bulan ditiupkanlah ruh ke dalam janin. Mari kita kirim Al-Fatihah, membaca Surah Al-Insyirah tujuh kali, berdzikir, lalu berdoa agar ibu dan calon bayi selalu sehat, selamat, serta diberkahi.”',
-        translation: 'Isi titik-titik dengan nama shohibul bait dan ibu yang diselamati.',
+        latin: '“Bapak-Ibu yang kami hormati, malam ini kita berkumpul memenuhi undangan keluarga Bapak/Ibu (............) untuk mensyukuri empat bulan kehamilan Ibu (............). Dalam hadits riwayat Bukhari dan Muslim disebutkan, pada usia inilah ruh ditiupkan serta rezeki, ajal, dan amalnya ditulis. Mari kita kirim Al-Fatihah, membaca surat pilihan (Yasin/Yusuf/Maryam/Luqman), Al-Insyirah dan/atau tahlil singkat, lalu berdoa agar ibu dan bayinya sehat, selamat, dan kelak menjadi anak yang saleh.”',
+        translation: 'Isi titik-titik dengan nama shohibul bait dan ibu yang diselamati. Nomor hadits cukup tertera di kartu dalil agar pengantar nyaman diucapkan.',
       },
       tawassul: {
         variantKey: 'jamaah',
@@ -152,14 +161,30 @@ export const ACARA_ITEMS: ZanWirItem[] = [
         latin: 'Ilā ḥaḍratin-nabiyyil-muṣṭafā Muḥammadin ﷺ, wa ‘alā ālihi wa aṣḥābihi, tsumma ilā arwāḥi ābā’inā wa ummahātinā wa masyāyikhinā, wa khuṣūṣan biniyyatis-salāmati wal-barakati li (............) wa mā fī baṭnihā, lahumul-Fātiḥah.',
         translation: 'Khusus memohon keselamatan & keberkahan bagi Ibu (............) beserta janin dalam kandungannya. Al-Fatihah.',
       },
-      intiBacaan: [AL_INSYIRAH],
+      intiBacaan: [
+        {
+          variantKey: 'jamaah',
+          label: 'Pilihan Surat Al-Qur’an (Sesuai Kebiasaan Setempat)',
+          arabic: '',
+          latin: 'Opsi 1 (Waktu Mepet): Baca Surah Yasin bersama-sama.\nOpsi 2 (Dibagi ke Jamaah): Surah Yusuf, Maryam, Luqman, dan Yasin (atau Muhammad sesuai adat dusun setempat).\nCatatan: Tidak ada surat khusus yang wajib; ikuti tradisi sesepuh setempat. Setelahnya dapat dilanjutkan tahlil singkat bila biasa diamalkan.',
+          translation: 'Air doa dan sajian kupat bersifat opsional mengikuti adat kampung.',
+        },
+        AL_INSYIRAH,
+      ],
       doaInti: [
         {
           variantKey: 'jamaah',
-          label: 'Doa Perlindungan Kandungan 4 Bulan',
-          arabic: 'نُعِيذُ هَٰذَا الْحَمْلَ الْبَالِغَ أَرْبَعَةَ أَشْهُرٍ بِاللَّهِ اللَّطِيفِ الْحَافِظِ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ هُوَ الرَّحْمَٰنُ الرَّحِيمُ، وَنُعِيذُهُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ الْإِنْسِ وَالْجَانِّ، وَمِنْ جَمِيعِ الْفِتَنِ وَالْبَلَاءِ وَالْعِصْيَانِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',
-          latin: 'Nu‘īżu hāżal-ḥamlal-bāligha arba‘ata asyhurin billāhil-laṭīfil-ḥāfiẓillażī lā ilāha illā huwa ‘ālimul-ghaibi wasy-syahādati huwar-raḥmānur-raḥīm, wa nu‘īżuhū bikalimātillāhit-tāmmāti min syarril-insi wal-jānni, wa min jamī‘il-fitani wal-balā’i wal-‘iṣyāni, wa min syarri ḥāsidin iżā ḥasad.',
-          translation: 'Kami memohon perlindungan untuk kandungan 4 bulan ini kepada Allah Yang Maha Lembut lagi Maha Menjaga dari segala gangguan, bencana, dan kedengkian.',
+          label: 'Doa Perlindungan Kandungan 4 Bulan (Lengkap)',
+          arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ وَبِاللَّهِ وَمِنَ اللَّهِ وَإِلَى اللَّهِ وَلَا غَالِبَ إِلَّا اللَّهُ وَلَا يُفَوِّتُهُ هَارِبٌ مِنَ اللَّهِ وَهُوَ الْحَيُّ الْقَيُّومُ. نُعِيذُ هَٰذَا الْحَمْلَ الْبَالِغَ أَرْبَعَةَ أَشْهُرٍ بِاللَّهِ اللَّطِيفِ الْحَفِيظِ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ هُوَ الرَّحْمَٰنُ الرَّحِيمُ، وَنُعِيذُهُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ وَبِأَسْمَائِهِ الْعَظِيمَةِ وَآيَاتِهِ الْكَرِيمَةِ وَحُرُوفِهَا الْمُبَارَكَةِ مِنْ شَرِّ الْإِنْسِ وَالْجَانِّ، وَمِنْ مَكْرِ اللَّيْلِ وَالنَّهَارِ وَالْآوَانِ، وَمِنْ جَمِيعِ الْفِتَنِ وَالْبَلَايَا وَالْعِصْيَانِ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+          latin: 'A‘ūżu billāhi minasy-syaiṭānir-rajīm. Bismillāhi wa billāhi wa minallāhi wa ilallāhi wa lā ghāliba illallāhu wa lā yufawwituhū hāribun minallāhi wa huwal-ḥayyul-qayyūm. Nu‘īżu hāżal-ḥamlal-bāligha arba‘ata asyhurin billāhil-laṭīfil-ḥafīẓillażī lā ilāha illā huwa ‘ālimul-ghaibi wasy-syahādati huwar-raḥmānur-raḥīm, wa nu‘īżuhū bikalimātillāhit-tāmmati wa bi-asmā’ihil-‘aẓīmati wa āyātihil-karīmati wa ḥurūfihal-mubārakati min syarril-insi wal-jānni, wa min makril-laili wan-nahāri wal-āwāni, wa min jamī‘il-fitani wal-balāyā wal-‘iṣyāni, wa min syarrin-naffātsāti fil-‘uqadi, wa min syarri ḥāsidin iżā ḥasad.',
+          translation: 'Kami memohon perlindungan untuk kandungan yang telah berusia empat bulan ini kepada Allah Yang Maha Lembut lagi Maha Menjaga, dengan kalimat-kalimat-Nya yang sempurna, asma-asma-Nya yang agung, ayat-ayat-Nya yang mulia, dan huruf-huruf-Nya yang penuh berkah, dari kejahatan manusia dan jin, tipu daya malam dan siang, segala fitnah, musibah, kemaksiatan, sihir, dan kedengkian.',
+        },
+        {
+          variantKey: 'jamaah',
+          label: 'Doa Anak Saleh, Ulama & Ahli Al-Qur’an',
+          arabic: 'اللَّهُمَّ اجْعَلْهُ وَلَدًا صَالِحًا كَرِيمًا كَامِلًا عَاقِلًا عَلِيمًا نَافِعًا مُبَارَكًا حَلِيمًا. اللَّهُمَّ زَيِّنْهُ بِزِينَةِ الْأَخْلَاقِ الْكَرِيمَةِ وَالصُّورَةِ الْجَمِيلَةِ ذِي الْهَيْبَةِ وَالْهَيْئَةِ الْمَلِيحَةِ وَالرُّوحِ عَلَى الْفِطْرَةِ الْجَزِيلَةِ. اللَّهُمَّ اكْتُبْهُ فِي زُمْرَةِ الْعُلَمَاءِ الصَّالِحِينَ وَحَمَلَةِ الْقُرْآنِ الْعَامِلِينَ، وَارْزُقْهُ عَمَلًا يُقَرِّبُهُ إِلَى الْجَنَّةِ مَعَ النَّبِيِّينَ، يَا أَكْرَمَ الْأَكْرَمِينَ وَيَا خَيْرَ الرَّازِقِينَ. اللَّهُمَّ ارْزُقْهُ وَأُمَّهُ فِي طَاعَتِكَ الْمَقْبُولَةِ وَذِكْرِكَ وَشُكْرِكَ',
+          latin: 'Allāhummaj‘alhu waladan ṣāliḥan karīman kāmilan ‘āqilan ‘alīman nāfi‘an mubārakan ḥalīmā. Allāhumma zayyinhu bizīnatil-akhlāqil-karīmati waṣ-ṣūratil-jamīlati żil-haibati wal-hai’atil-malīḥati war-rūḥi ‘alal-fiṭratil-jazīlah. Allāhummaktubhu fī zumratil-‘ulamā’iṣ-ṣāliḥīna wa ḥamalatil-Qur’ānil-‘āmilīn, warzuqhu ‘amalan yuqarribuhū ilal-jannati ma‘an-nabiyyīn, yā akramal-akramīna wa yā khairar-rāziqīn. Allāhummarzuqhu wa ummahū fī ṭā‘atikal-maqbūlati wa żikrika wa syukrik.',
+          translation: 'Ya Allah, jadikanlah ia anak yang saleh, mulia, sempurna, berakal, berilmu, bermanfaat, diberkahi, dan penyantun. Hiasilah dengan akhlak mulia dan rupa yang indah. Catatlah ia dalam golongan ulama yang saleh dan penghafal/pembawa Al-Qur’an yang mengamalkannya, serta karuniakan kepadanya dan ibunya ketaatan yang diterima, dzikir, dan syukur kepada-Mu.',
         },
         {
           variantKey: 'jamaah',
