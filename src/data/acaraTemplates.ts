@@ -134,15 +134,15 @@ export const ACARA_ITEMS: ZanWirItem[] = [
       dalil: {
         variantKey: 'jamaah',
         label: 'Dalil Khusus Acara (Peniupan Ruh 120 Hari)',
-        arabic: 'إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا... ثُمَّ يُرْسَلُ الْمَلَكُ فَيَنْفُخُ فِيهِ الرُّوحَ',
-        latin: 'Inna aḥadakum yujma‘u khalquhū fī baṭni ummihī arba‘īna yauman... tsumma yursalul-malaku fayanfukhu fīhir-rūḥ. (HR. Bukhari & Muslim)',
-        translation: '“Sesungguhnya penciptaan salah seorang kalian dihimpun di perut ibunya selama 40 hari... kemudian diutuslah malaikat untuk meniupkan ruh ke dalamnya (di usia 4 bulan / 120 hari).”',
+        arabic: 'إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا... ثُمَّ يُرْسَلُ إِلَيْهِ الْمَلَكُ فَيَنْفُخُ فِيهِ الرُّوحَ',
+        latin: 'Inna aḥadakum yujma‘u khalquhū fī baṭni ummihī arba‘īna yauman... tsumma yursalu ilaihil-malaku fayanfukhu fīhir-rūḥ. (HR. Al-Bukhari no. 3208, Kitab Bad’ul Khalq, Bab Dzikr al-Malā’ikah; HR. Muslim no. 2643, Kitab Al-Qadar — juga Hadits ke-4 Al-Arba‘īn An-Nawawiyyah)',
+        translation: '“Sesungguhnya penciptaan salah seorang kalian dihimpun di perut ibunya selama 40 hari... kemudian diutuslah malaikat kepadanya untuk meniupkan ruh ke dalamnya (di usia 4 bulan / 120 hari).”',
       },
       pengantar: {
         variantKey: 'jamaah',
         label: 'Kata Pengantar Pemimpin Doa',
         arabic: '',
-        latin: '“Bapak-bapak, Ibu-ibu, dan saudara sekalian yang kami hormati. Malam ini kita berkumpul memenuhi undangan keluarga Bapak/Ibu (............) dalam rangka tasyakuran empat bulan kehamilan (ngupati) untuk Ibu (............). Sesuai hadits di atas, pada usia empat bulan ditiupkanlah ruh ke dalam janin. Mari kita kirim Al-Fatihah, membaca Surah Al-Insyirah tujuh kali, berdzikir, lalu berdoa agar ibu dan calon bayi selalu sehat, selamat, serta diberkahi.”',
+        latin: '“Bapak-bapak, Ibu-ibu, dan saudara sekalian yang kami hormati. Malam ini kita berkumpul memenuhi undangan keluarga Bapak/Ibu (............) dalam rangka tasyakuran empat bulan kehamilan (ngupati) untuk Ibu (............). Sesuai hadits riwayat Imam Al-Bukhari nomor 3208 dan Imam Muslim nomor 2643 di atas, pada usia empat bulan ditiupkanlah ruh ke dalam janin. Mari kita kirim Al-Fatihah, membaca Surah Al-Insyirah tujuh kali, berdzikir, lalu berdoa agar ibu dan calon bayi selalu sehat, selamat, serta diberkahi.”',
         translation: 'Isi titik-titik dengan nama shohibul bait dan ibu yang diselamati.',
       },
       tawassul: {
@@ -244,7 +244,7 @@ export const ACARA_ITEMS: ZanWirItem[] = [
         variantKey: 'jamaah',
         label: 'Dalil Khusus Acara (Hadits Aqiqah)',
         arabic: 'كُلُّ غُلَامٍ رَهِينَةٌ بِعَقِيقَتِهِ تُذْبَحُ عَنْهُ يَوْمَ سَابِعِهِ وَيُحْلَقُ وَيُسَمَّى',
-        latin: 'Kullu ghulāmin rahīnatun bi‘aqīqatihī tużbaḥu ‘anhu yauma sābi‘ihī wa yuḥlaqu wa yusammā. (HR. Abu Dawud & Tirmidzi)',
+        latin: 'Kullu ghulāmin rahīnatun bi‘aqīqatihī tużbaḥu ‘anhu yauma sābi‘ihī wa yuḥlaqu wa yusammā. (HR. Abu Dawud no. 2838, Kitab Al-Aḍāḥī, Bab fil-‘Aqīqah; HR. At-Tirmidzi no. 1522, Kitab Al-Aḍāḥī, Bab Mā Jā’a fil-‘Aqīqah)',
         translation: '“Setiap anak tergadaikan dengan aqiqahnya, disembelihkan untuknya pada hari ketujuh, dicukur rambutnya, dan diberi nama.”',
       },
       pengantar: {
@@ -403,9 +403,9 @@ export const ACARA_ITEMS: ZanWirItem[] = [
       doaInti: [
         {
           variantKey: 'jamaah',
-          label: 'Doa Safar (HR. Muslim)',
+          label: 'Doa Safar (HR. Muslim no. 1342, Kitab Al-Ḥajj)',
           arabic: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى. اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ',
-          latin: 'Subḥānallażī sakhkhara lanā hāżā wa mā kunnā lahū muqrinīn wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nas’aluka fī safarinā hāżal-birra wat-taqwā, wa minal-‘amali mā tarḍā. Allāhumma antaṣ-ṣāḥibu fis-safari wal-khalīfatu fil-ahl.',
+          latin: 'Subḥānallażī sakhkhara lanā hāżā wa mā kunnā lahū muqrinīn wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nas’aluka fī safarinā hāżal-birra wat-taqwā, wa minal-‘amali mā tarḍā. Allāhumma antaṣ-ṣāḥibu fis-safari wal-khalīfatu fil-ahl. (HR. Muslim no. 1342, Kitab Al-Ḥajj, Bab Mā Yaqūlu Iżā Rakiba ilā Safaril-Ḥajj wa Ghairih)',
           translation: 'Ya Allah, kami memohon kebaikan dan ketakwaan dalam perjalanan ini. Engkaulah pendamping dalam safar dan penjaga bagi keluarga yang ditinggalkan.',
         },
         DOA_SELAMAT_SECTION,
@@ -567,7 +567,7 @@ export const ACARA_ITEMS: ZanWirItem[] = [
         variantKey: 'jamaah',
         label: 'Dalil Khusus Acara (Hadits Haji Mabrur)',
         arabic: 'الْعُمْرَةُ إِلَى الْعُمْرَةِ كَفَّارَةٌ لِمَا بَيْنَهُمَا، وَالْحَجُّ الْمَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ',
-        latin: 'Al-‘umratu ilal-‘umrati kaffāratun limā bainahumā, wal-ḥajjul-mabrūru laisa lahū jazā’un illal-jannah. (HR. Bukhari & Muslim)',
+        latin: 'Al-‘umratu ilal-‘umrati kaffāratun limā bainahumā, wal-ḥajjul-mabrūru laisa lahū jazā’un illal-jannah. (HR. Al-Bukhari no. 1773, Kitab Al-‘Umrah, Bab Wujūbil-‘Umrah wa Faḍlihā; HR. Muslim no. 1349, Kitab Al-Ḥajj, Bab Faḍlil-Ḥajj wal-‘Umrah)',
         translation: '“Antara umrah satu ke umrah berikutnya adalah penghapus dosa di antara keduanya, dan haji yang mabrur tidak ada balasan baginya melainkan surga.”',
       },
       pengantar: {
